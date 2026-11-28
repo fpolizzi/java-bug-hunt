@@ -4,8 +4,7 @@ import java.time.Instant;
 import java.util.Objects;
 
 /**
- * Base class for notifications. Records a log entry at construction time
- * by calling toString(), which subclasses may override.
+ * Base class for notifications. Records a log entry at construction time.
  */
 public class Notification {
 
@@ -15,16 +14,18 @@ public class Notification {
 
     /**
      * Creates a new notification with the given message.
-     * Captures a log entry snapshot via toString() at construction time.
+     * Captures a log entry snapshot at construction time.
      *
      * @param message the notification message
      */
     public Notification(String message) {
+        this(message, "Notification{message='" + message + "'}");
+    }
+
+    protected Notification(String message, String logEntry) {
         this.message = Objects.requireNonNull(message, "message must not be null");
         this.createdAt = Instant.now();
-        // BUG: toString() dispatches to the subclass override,
-        // but subclass fields are not yet initialized at this point.
-        this.logEntry = toString();
+        this.logEntry = Objects.requireNonNull(logEntry, "logEntry must not be null");
     }
 
     /**

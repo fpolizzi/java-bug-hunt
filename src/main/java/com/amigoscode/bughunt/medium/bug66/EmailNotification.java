@@ -19,7 +19,7 @@ public class EmailNotification extends Notification {
      * @param subject   the email subject line
      */
     public EmailNotification(String message, String recipient, String subject) {
-        super(message); // BUG: super constructor calls toString(), but recipient is still null here
+        super(message, formatLogEntry(message, recipient));
         this.recipient = Objects.requireNonNull(recipient, "recipient must not be null");
         this.subject = Objects.requireNonNull(subject, "subject must not be null");
     }
@@ -64,11 +64,13 @@ public class EmailNotification extends Notification {
 
     /**
      * Returns a formatted representation including recipient and message.
-     * This override is dispatched by the superclass constructor before
-     * recipient has been assigned, causing it to include "null".
      */
     @Override
     public String toString() {
-        return "EmailNotification{to='" + recipient + "', message='" + message() + "'}";
+        return formatLogEntry(message(), recipient);
+    }
+
+    private static String formatLogEntry(String message, String recipient) {
+        return "EmailNotification{to='" + recipient + "', message='" + message + "'}";
     }
 }
