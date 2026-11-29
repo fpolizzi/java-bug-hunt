@@ -52,24 +52,16 @@ public class BillingCycle {
     /**
      * Calculates the billing date for the Nth billing cycle (1-indexed).
      * Cycle 1 is the start date, cycle 2 is one month later, etc.
-     *
+     * <p>
      * BUG: Uses iterative plusMonths(1) from the previous date, which causes
      * end-of-month truncation to drift. Jan 31 -> Feb 28 -> Mar 28 (not Mar 31).
      *
      * @param cycleNumber the cycle number (1-indexed)
      * @return the billing date for that cycle
      */
-    public LocalDate billingDateForCycle(int cycleNumber) {
-        if (cycleNumber < 1) {
-            throw new IllegalArgumentException("Cycle number must be >= 1");
-        }
 
-        // BUG: iterating month-by-month causes drift at end-of-month boundaries
-        LocalDate date = startDate;
-        for (int i = 1; i < cycleNumber; i++) {
-            date = date.plusMonths(1);
-        }
-        return date;
+    public LocalDate billingDateForCycle(int cycleNumber) {
+        return startDate.plusMonths(cycleNumber - 1);
     }
 
     /**
@@ -89,7 +81,7 @@ public class BillingCycle {
     /**
      * Checks whether a given date is a billing date within the first N cycles.
      *
-     * @param date           the date to check
+     * @param date             the date to check
      * @param maxCyclesToCheck how many cycles to check
      * @return true if the date matches a billing date
      */
