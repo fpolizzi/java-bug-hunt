@@ -14,7 +14,7 @@ import java.util.NoSuchElementException;
  * iteration completes, subsequent iterations produce no elements
  * because {@code current} is already at {@code max}.
  */
-public class NumberSequence implements Iterable<Integer>, Iterator<Integer> {
+public class NumberSequence implements Iterable<Integer> {
 
     private int current = 0;
     private final int max;
@@ -47,20 +47,20 @@ public class NumberSequence implements Iterable<Integer>, Iterator<Integer> {
      */
     @Override
     public Iterator<Integer> iterator() {
-        return this; // BUG: should return a fresh iterator each time
-    }
+        return new Iterator<>() {
+            private int cursor = 0;
 
-    @Override
-    public boolean hasNext() {
-        return current < max;
-    }
+            @Override
+            public boolean hasNext() {
+                return cursor < max;
+            }
 
-    @Override
-    public Integer next() {
-        if (!hasNext()) {
-            throw new NoSuchElementException("No more elements in " + label);
-        }
-        return current++;
+            @Override
+            public Integer next() {
+                if (!hasNext()) throw new NoSuchElementException();
+                return cursor++;
+            }
+        };
     }
 
     /**
