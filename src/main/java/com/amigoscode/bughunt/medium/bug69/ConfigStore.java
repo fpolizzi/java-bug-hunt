@@ -56,7 +56,7 @@ public class ConfigStore {
      * @return an unmodifiable view of the entries
      */
     public List<String> snapshot() {
-        return Collections.unmodifiableList(entries); // BUG: view, not a copy
+        return List.copyOf(entries);
     }
 
     /**
