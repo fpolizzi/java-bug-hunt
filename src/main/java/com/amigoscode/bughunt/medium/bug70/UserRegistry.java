@@ -38,9 +38,8 @@ public class UserRegistry {
      * @return the registered name (new or existing)
      */
     public String registerOrGet(long id, String name) {
-        Objects.requireNonNull(name, "name must not be null");
-        // BUG: returns null for newly inserted entries, not the name
-        return users.putIfAbsent(id, name);
+        String existing = users.putIfAbsent(id, name);
+        return existing != null ? existing : name;
     }
 
     /**
