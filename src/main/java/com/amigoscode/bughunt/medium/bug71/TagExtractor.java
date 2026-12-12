@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * Extracts and analyses tags from a collection of articles.
@@ -38,7 +39,8 @@ public class TagExtractor {
      */
     public List<String> allTags(List<Article> articles) {
         return articles.stream()
-                .flatMap(a -> a.tags().stream())  // BUG: tags() might return null
+                .filter(a -> a.tags() != null)
+                .flatMap(a -> a.tags().stream())
                 .distinct()
                 .sorted()
                 .toList();
@@ -52,7 +54,8 @@ public class TagExtractor {
      */
     public Map<String, Long> tagCounts(List<Article> articles) {
         return articles.stream()
-                .flatMap(a -> a.tags().stream())  // same bug propagated
+                .filter(a -> a.tags() != null)
+                .flatMap(a -> a.tags().stream())
                 .collect(Collectors.groupingBy(tag -> tag, Collectors.counting()));
     }
 
@@ -65,7 +68,8 @@ public class TagExtractor {
      */
     public long totalTagUsages(List<Article> articles) {
         return articles.stream()
-                .flatMap(a -> a.tags().stream())  // same bug propagated
+                .filter(a -> a.tags() != null)
+                .flatMap(a -> a.tags().stream())
                 .count();
     }
 
