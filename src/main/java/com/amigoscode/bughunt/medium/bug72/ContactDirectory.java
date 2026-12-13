@@ -49,8 +49,11 @@ public class ContactDirectory {
      */
     public Map<String, String> emailToNameMap() {
         return contacts.stream()
-                .collect(Collectors.toMap(Contact::email, Contact::name));
-        // BUG: no merge function -- duplicate emails cause IllegalStateException
+                .collect(Collectors.toMap(
+                        Contact::email,
+                        Contact::name,
+                        (existing, replacement) -> replacement
+                ));
     }
 
     /**
