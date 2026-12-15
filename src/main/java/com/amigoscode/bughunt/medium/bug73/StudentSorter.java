@@ -39,7 +39,10 @@ public class StudentSorter {
      */
     public List<Student> sortByGrade(List<Student> students) {
         return students.stream()
-                .sorted(Comparator.comparing(Student::grade))  // BUG: NPE on null grade
+                .sorted(Comparator.comparing(
+                        Student::grade,
+                        Comparator.nullsLast(Comparator.naturalOrder())
+                ))
                 .toList();
     }
 
