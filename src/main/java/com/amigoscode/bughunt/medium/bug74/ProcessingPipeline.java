@@ -27,11 +27,8 @@ public class ProcessingPipeline {
      * @return the first matching item, or empty if none match
      */
     public Optional<String> firstMatching(List<String> items, String prefix) {
-        Objects.requireNonNull(items, "items must not be null");
-        Objects.requireNonNull(prefix, "prefix must not be null");
-        count = 0;
+        count = items.size();  // we know all items exist
         return items.stream()
-                .peek(i -> count++)  // BUG: not called for all elements
                 .filter(i -> i.startsWith(prefix))
                 .findFirst();
     }
