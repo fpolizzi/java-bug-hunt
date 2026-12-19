@@ -1,6 +1,7 @@
 package com.amigoscode.bughunt.medium.bug75;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -39,7 +40,7 @@ public class CsvExporter {
      * @return a CSV-formatted line
      */
     public String formatRow(String name, double score) {
-        return name + "," + String.format("%.2f", score);
+        return name + "," + String.format(Locale.US, "%.2f", score);
         // BUG: locale-dependent decimal format
     }
 
