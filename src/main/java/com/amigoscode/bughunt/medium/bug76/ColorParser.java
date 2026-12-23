@@ -66,7 +66,7 @@ public class ColorParser {
             trimmed = defaultColorName;
         }
         // BUG: valueOf is case-sensitive -- "red" != "RED"
-        return Color.valueOf(trimmed);
+        return Color.valueOf(trimmed.toUpperCase());
     }
 
     /**
