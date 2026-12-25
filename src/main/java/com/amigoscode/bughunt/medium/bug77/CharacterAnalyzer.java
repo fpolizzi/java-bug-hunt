@@ -38,9 +38,8 @@ public class CharacterAnalyzer {
      */
     @SuppressWarnings("unchecked")
     public Set<Object> uniqueCharacters() {
-        // BUG: boxed() on IntStream gives Stream<Integer>, not Stream<Character>
         return text.chars()
-                .boxed()
+                .mapToObj(c -> (char) c)    // Stream<Character>
                 .collect(Collectors.toSet());
     }
 
