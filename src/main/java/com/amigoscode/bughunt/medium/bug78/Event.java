@@ -27,10 +27,10 @@ public record Event(String name, LocalDate date, List<String> attendees) {
      * the mutable attendees list.
      */
     public Event {
-        Objects.requireNonNull(name, "name must not be null");
-        Objects.requireNonNull(date, "date must not be null");
-        Objects.requireNonNull(attendees, "attendees must not be null");
-        // BUG: missing defensive copy -- attendees = List.copyOf(attendees);
+        Objects.requireNonNull(name);
+        Objects.requireNonNull(date);
+        Objects.requireNonNull(attendees);
+        attendees = List.copyOf(attendees);  // unmodifiable defensive copy
     }
 
     /**
