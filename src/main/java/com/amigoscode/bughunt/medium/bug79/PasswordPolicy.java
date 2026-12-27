@@ -57,9 +57,7 @@ public class PasswordPolicy {
      * @return true if the password contains a digit (buggy: only true for single-digit strings)
      */
     public boolean hasDigit(String password) {
-        Objects.requireNonNull(password, "password must not be null");
-        // BUG: matches() requires full match -- "abc1def" does NOT match "\\d"
-        return DIGIT_PATTERN.matcher(password).matches();
+        return DIGIT_PATTERN.matcher(password).find();
     }
 
     /**
@@ -72,9 +70,7 @@ public class PasswordPolicy {
      * @return true if the password contains an uppercase letter (buggy)
      */
     public boolean hasUppercase(String password) {
-        Objects.requireNonNull(password, "password must not be null");
-        // BUG: matches() requires full match
-        return UPPER_PATTERN.matcher(password).matches();
+        return UPPER_PATTERN.matcher(password).find();
     }
 
     /**
