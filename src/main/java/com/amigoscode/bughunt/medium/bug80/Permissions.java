@@ -1,5 +1,6 @@
 package com.amigoscode.bughunt.medium.bug80;
 
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -42,7 +43,8 @@ public class Permissions {
         Objects.requireNonNull(entries, "entries must not be null");
         // BUG: toUnmodifiableMap produces an immutable map
         this.perms = entries.collect(
-                Collectors.toUnmodifiableMap(Entry::key, Entry::value));
+                Collectors.toMap(Entry::key, Entry::value,
+                        (a, b) -> b, HashMap::new));
     }
 
     /**
