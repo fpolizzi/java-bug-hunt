@@ -45,8 +45,7 @@ public class AuditedService implements Loggable, Auditable {
      */
     @Override
     public String tag() {
-        // BUG: should combine both, e.g. Loggable.super.tag() + "|" + Auditable.super.tag()
-        return Loggable.super.tag();
+        return Loggable.super.tag() + "|" + Auditable.super.tag();
     }
 
     /**
